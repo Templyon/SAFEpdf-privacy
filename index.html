@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — SafePDF</title>
+  <meta name="description" content="Política de Privacidad de SafePDF (com.proyectosia.safepdf) — Kit Forense PDF Offline 100% On-Device por Templyon Dev." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #121c30;
+      --surface-elevated: #18253e;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --mint: #22d39a;
+      --mint-soft: rgba(34, 211, 154, 0.14);
+      --mint-border: rgba(34, 211, 154, 0.35);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --coral: #fb7185;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(34, 211, 154, 0.14), transparent 60%),
+        radial-gradient(700px 420px at 90% 5%, rgba(56, 189, 248, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 28px 18px 64px; }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(24, 37, 62, 0.92), rgba(14, 23, 40, 0.95));
+      border: 1px solid var(--mint-border);
+      border-radius: 26px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      margin-bottom: 24px;
+    }
+
+    .brand-row { display: flex; align-items: center; gap: 16px; }
+
+    .brand-icon {
+      width: 60px; height: 60px; border-radius: 16px;
+      background: linear-gradient(145deg, #2ee6aa, #0f9b72);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px rgba(34, 211, 154, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-title span { color: var(--mint); }
+    .brand-sub { color: var(--text-muted); font-size: 0.95rem; margin-top: 2px; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em;
+      background: var(--mint-soft); color: var(--mint);
+      border: 1px solid var(--mint-border);
+    }
+
+    .lang-toggle {
+      display: inline-flex; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+    }
+
+    .lang-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-weight: 700; font-size: 0.8rem; padding: 6px 12px;
+      border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+    }
+
+    .lang-btn.active { background: var(--mint); color: #06281e; }
+
+    .meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-bottom: 24px;
+    }
+
+    .meta-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px;
+    }
+
+    .meta-label {
+      font-size: 0.74rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); font-weight: 700;
+    }
+
+    .meta-value { font-size: 0.95rem; font-weight: 600; margin-top: 4px; word-break: break-word; }
+    .meta-value a { color: var(--mint); text-decoration: none; }
+    .meta-value a:hover { text-decoration: underline; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 18px;
+    }
+
+    .card-highlight {
+      border-color: var(--mint-border);
+      background: linear-gradient(180deg, rgba(34, 211, 154, 0.07), rgba(18, 28, 48, 0.96));
+    }
+
+    h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+
+    .num-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--mint-soft); color: var(--mint);
+      font-size: 0.85rem; font-weight: 800; flex-shrink: 0;
+    }
+
+    p { color: #cbd5e1; margin-bottom: 10px; }
+    ul { padding-left: 20px; color: #cbd5e1; }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--text); }
+
+    code {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border);
+      padding: 2px 6px; border-radius: 6px; font-size: 0.86em; color: var(--mint);
+    }
+
+    .plans-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px; margin-top: 14px;
+    }
+
+    .plan-box {
+      background: var(--surface-elevated); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+    }
+
+    .plan-box.free { border-color: rgba(245, 158, 11, 0.35); }
+    .plan-box.monthly { border-color: rgba(56, 189, 248, 0.35); }
+    .plan-box.lifetime { border-color: var(--mint-border); }
+
+    .plan-tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    .plan-box.free .plan-tag { background: var(--amber-soft); color: var(--amber); }
+    .plan-box.monthly .plan-tag { background: var(--blue-soft); color: var(--blue); }
+    .plan-box.lifetime .plan-tag { background: var(--mint-soft); color: var(--mint); }
+
+    .plan-box h3 { font-size: 1rem; margin-bottom: 8px; }
+    .plan-box p, .plan-box li { font-size: 0.88rem; }
+
+    .footer { text-align: center; color: var(--text-muted); font-size: 0.84rem; margin-top: 28px; }
+    .hidden { display: none; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 20px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="brand-row">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <rect x="14" y="10" width="36" height="30" rx="5" fill="#FFFDF9"/>
+            <path d="M21 19H43M21 25H38" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M21 32C25 29 29 35 35 31" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M10 34H54V49C54 52.866 50.866 56 47 56H17C13.134 56 10 52.866 10 49V34Z" fill="#0F172A"/>
+            <rect x="24" y="42" width="16" height="4" rx="2" fill="#22D39A"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Safe<span>PDF</span></div>
+          <div class="brand-sub" data-es="Política de Privacidad • Kit Forense PDF Offline" data-en="Privacy Policy • Offline Forensic PDF Kit">
+            Política de Privacidad • Kit Forense PDF Offline
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill">100% ON-DEVICE • ZERO UPLOAD</span>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btn-es" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-label" data-es="Responsable" data-en="Developer / Controller">Responsable</div>
+        <div class="meta-value">Templyon Dev</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label" data-es="Contacto" data-en="Support Email">Contacto</div>
+        <div class="meta-value"><a href="mailto:Lyontemplates@gmail.com">Lyontemplates@gmail.com</a></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label" data-es="Paquete Android" data-en="Android Package">Paquete Android</div>
+        <div class="meta-value"><code>com.proyectosia.safepdf</code></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label" data-es="Última actualización" data-en="Last Updated">Última actualización</div>
+        <div class="meta-value">2026-12-02</div>
+      </div>
+    </section>
+
+    <main id="content-es">
+      <article class="card card-highlight">
+        <h2><span class="num-badge">1</span> Compromiso Principal: Tus Documentos Nunca Salen de Tu Móvil</h2>
+        <p><strong>SafePDF</strong> opera bajo una arquitectura estricta de procesamiento local <strong>100 % On-Device</strong>:</p>
+        <ul>
+          <li><strong>Cero subida de archivos:</strong> La lectura de PDF, lectura/conversión de Office (DOCX, XLSX, CSV, TXT, HTML), OCR local con ML Kit, tachado forense, firmas, marcas de agua, sellos PNG, compresión y cifrado se ejecutan íntegramente en tu dispositivo.</li>
+          <li><strong>Cero acceso al contenido:</strong> Ni Templyon Dev ni terceros tienen acceso a tus archivos, texto, imágenes, contraseñas o firmas.</li>
+          <li><strong>Cero permisos invasivos de almacenamiento:</strong> SafePDF <strong>no solicita</strong> <code>MANAGE_EXTERNAL_STORAGE</code>, <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code> ni <code>READ_MEDIA_*</code>. Todo acceso documental se realiza mediante el <strong>Storage Access Framework (SAF)</strong> de Android.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">2</span> Tratamiento de Datos Según Tu Plan</h2>
+        <p>SafePDF diferencia estrictamente los servicios activos según el plan elegido:</p>
+        <div class="plans-grid">
+          <div class="plan-box free">
+            <span class="plan-tag">Plan Free</span>
+            <h3>Gratuito</h3>
+            <ul>
+              <li><strong>Publicidad:</strong> Google AdMob (banners fuera del visor/editor, intersticiales post-acción y vídeos bonificados voluntarios) con consentimiento GDPR vía <strong>UMP</strong>.</li>
+              <li><strong>Analítica:</strong> Firebase Analytics anónimo y filtrado sin PII (jamás nombres de archivos, rutas, URIs ni texto).</li>
+            </ul>
+          </div>
+          <div class="plan-box monthly">
+            <span class="plan-tag">1,99 €/mes</span>
+            <h3>Suscripción Mensual</h3>
+            <ul>
+              <li><strong>0 % Publicidad:</strong> Sin anuncios ni peticiones de AdMob.</li>
+              <li><strong>Analítica:</strong> Únicamente telemetría técnica anónima sin PII para estabilidad de la app.</li>
+            </ul>
+          </div>
+          <div class="plan-box lifetime">
+            <span class="plan-tag">12,00 € único</span>
+            <h3>Propietario Vitalicio</h3>
+            <ul>
+              <li><strong>0 % Publicidad:</strong> Sin anuncios ni peticiones de AdMob.</li>
+              <li><strong>0 % Telemetría por defecto:</strong> Firebase Analytics desactivado salvo que marques voluntariamente el opt-in en Ajustes.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">3</span> Almacenamiento Local y Compras</h2>
+        <ul>
+          <li><strong>Preferencias e historial local:</strong> Se guardan únicamente en el almacenamiento privado de la app. El PIN de acceso se almacena como hash criptográfico PBKDF2, nunca en texto plano. Puedes borrar historial y caché desde <strong>Ajustes</strong>.</li>
+          <li><strong>Google Play Billing:</strong> Las compras y suscripciones son gestionadas íntegramente por Google Play. SafePDF nunca accede a tus datos bancarios ni tarjetas.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">4</span> Seguridad Forense y Derechos RGPD</h2>
+        <ul>
+          <li><strong>Tachado Forense Real:</strong> Al guardar un documento con tachados, la página completa se rasteriza junto con los bloques negros en un único mapa de bits, eliminando físicamente cualquier texto subyacente.</li>
+          <li><strong>Protección <code>FLAG_SECURE</code>:</strong> En documentos protegidos o con tachados, se bloquean capturas y miniaturas del sistema.</li>
+          <li><strong>Derechos RGPD / GDPR:</strong> Puedes revocar el consentimiento UMP, desactivar la telemetría opcional o borrar tus datos locales en cualquier momento, o escribirnos a <a href="mailto:Lyontemplates@gmail.com" style="color: var(--mint);">Lyontemplates@gmail.com</a>.</li>
+        </ul>
+      </article>
+    </main>
+
+    <main id="content-en" class="hidden">
+      <article class="card card-highlight">
+        <h2><span class="num-badge">1</span> Core Commitment: Your Documents Never Leave Your Device</h2>
+        <p><strong>SafePDF</strong> is built on a strict <strong>100% On-Device</strong> architecture:</p>
+        <ul>
+          <li><strong>Zero file uploads:</strong> PDF viewing, Office reading/conversion (DOCX, XLSX, CSV, TXT, HTML), on-device ML Kit OCR, forensic redaction, Bézier signatures, watermarks, PNG stamps, compression, and encryption all run locally on your phone.</li>
+          <li><strong>Zero content access:</strong> Neither Templyon Dev nor any third party can access your files, text, images, passwords, or signatures.</li>
+          <li><strong>Zero invasive storage permissions:</strong> SafePDF <strong>never requests</strong> <code>MANAGE_EXTERNAL_STORAGE</code>, <code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>, or <code>READ_MEDIA_*</code>. Document access uses Android's <strong>Storage Access Framework (SAF)</strong> exclusively.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">2</span> Data Handling by Plan Tier</h2>
+        <p>SafePDF strictly separates services according to your active plan:</p>
+        <div class="plans-grid">
+          <div class="plan-box free">
+            <span class="plan-tag">Free Plan</span>
+            <h3>Free Tier</h3>
+            <ul>
+              <li><strong>Ads:</strong> Google AdMob (banners outside the reader/editor, post-action interstitials, and voluntary rewarded videos) with GDPR consent via <strong>UMP</strong>.</li>
+              <li><strong>Analytics:</strong> Anonymous, PII-filtered Firebase Analytics (never filenames, paths, URIs, or document text).</li>
+            </ul>
+          </div>
+          <div class="plan-box monthly">
+            <span class="plan-tag">€1.99 / mo</span>
+            <h3>Monthly Subscription</h3>
+            <ul>
+              <li><strong>0% Ads:</strong> Zero ads and zero AdMob network requests.</li>
+              <li><strong>Analytics:</strong> Anonymous technical crash/usage metrics only (zero PII).</li>
+            </ul>
+          </div>
+          <div class="plan-box lifetime">
+            <span class="plan-tag">€12.00 once</span>
+            <h3>Lifetime Owner</h3>
+            <ul>
+              <li><strong>0% Ads:</strong> Zero ads and zero AdMob network requests.</li>
+              <li><strong>0% Telemetry by default:</strong> Firebase Analytics stays disabled unless you explicitly enable opt-in in Settings.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">3</span> Local Storage &amp; Payments</h2>
+        <ul>
+          <li><strong>Local preferences &amp; history:</strong> Stored strictly in private app storage. App PINs are stored only as PBKDF2 cryptographic hashes. You can clear history and cache anytime in <strong>Settings</strong>.</li>
+          <li><strong>Google Play Billing:</strong> Subscriptions and one-time purchases are processed solely by Google Play. SafePDF never accesses payment card details.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2><span class="num-badge">4</span> Forensic Security &amp; GDPR Rights</h2>
+        <ul>
+          <li><strong>True Forensic Redaction:</strong> Exporting a redacted page flattens the page and blackout blocks into a single bitmap, physically destroying any underlying vector text.</li>
+          <li><strong><code>FLAG_SECURE</code>:</strong> Prevents system screenshots and recents thumbnails when sensitive documents or the vault are active.</li>
+          <li><strong>GDPR Rights:</strong> You may manage ad consent, opt-in telemetry, or delete local data anytime, or contact us at <a href="mailto:Lyontemplates@gmail.com" style="color: var(--mint);">Lyontemplates@gmail.com</a>.</li>
+        </ul>
+      </article>
+    </main>
+
+    <footer class="footer">
+      © 2026 Templyon Dev • SafePDF (<code>com.proyectosia.safepdf</code>)
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const esMain = document.getElementById('content-es');
+      const enMain = document.getElementById('content-en');
+      const btnEs = document.getElementById('btn-es');
+      const btnEn = document.getElementById('btn-en');
+
+      if (lang === 'en') {
+        esMain.classList.add('hidden');
+        enMain.classList.remove('hidden');
+        btnEn.classList.add('active');
+        btnEs.classList.remove('active');
+        document.documentElement.lang = 'en';
+      } else {
+        enMain.classList.add('hidden');
+        esMain.classList.remove('hidden');
+        btnEs.classList.add('active');
+        btnEn.classList.remove('active');
+        document.documentElement.lang = 'es';
+      }
+
+      document.querySelectorAll('[data-es]').forEach(el => {
+        el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-es');
+      });
+    }
+  </script>
+</body>
+</html>
